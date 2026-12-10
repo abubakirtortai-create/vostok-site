@@ -11,7 +11,8 @@
   let ss,ls; try{ss=mk(sessionStorage);ls=mk(localStorage)}catch(e){ss=ls={get(){return null},set(){}}}
   const B=document.body.dataset.base||'', IMG=B+'assets/img/p/', isProduct=document.body.dataset.page==='product';
   const pLink=id=>isProduct?id+'.html':'p/'+id+'.html';
-  const pic=(img,sizes)=>`src="${IMG}s/${img}" srcset="${IMG}s/${img} 480w, ${IMG}${img} 800w" sizes="${sizes}" loading="lazy" decoding="async" width="480" height="600"`;
+  const HI=new Set(P.filter(p=>p.hi).map(p=>p.img));
+  const pic=(img,sizes)=>`src="${IMG}s/${img}" srcset="${IMG}s/${img} 480w, ${IMG}${img} 800w${HI.has(img)?`, ${IMG}x/${img} 1200w`:''}" sizes="${sizes}" loading="lazy" decoding="async" width="480" height="600"`;
   const T={
     kk:{ask:'Бағасын сұрау',add:'Қосу',added:'Қосылды ✓',hello:'Сәлеметсіз бе! Кеңес алғым келеді',head:'Сәлеметсіз бе! Сайттан жазып отырмын. Мыналар қызықтырады:',
       sum:'Сомасы',city:'Қала',other:'Басқа қала',post:'Қазпошта',courier:'курьер',pay:'Төлем: Kaspi',priceAsk:'Бағасы — WhatsApp-та',set:'Жиынтық',
