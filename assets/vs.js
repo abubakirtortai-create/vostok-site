@@ -11,6 +11,7 @@
   let ss,ls; try{ss=mk(sessionStorage);ls=mk(localStorage)}catch(e){ss=ls={get(){return null},set(){}}}
   const B=document.body.dataset.base||'', IMG=B+'assets/img/p/', isProduct=document.body.dataset.page==='product';
   const pLink=id=>isProduct?id+'.html':'p/'+id+'.html';
+  const pic=(img,sizes)=>`src="${IMG}s/${img}" srcset="${IMG}s/${img} 480w, ${IMG}${img} 800w" sizes="${sizes}" loading="lazy" decoding="async" width="480" height="600"`;
   const T={
     kk:{ask:'Бағасын сұрау',add:'Қосу',added:'Қосылды ✓',hello:'Сәлеметсіз бе! Кеңес алғым келеді',head:'Сәлеметсіз бе! Сайттан жазып отырмын. Мыналар қызықтырады:',
       sum:'Сомасы',city:'Қала',other:'Басқа қала',post:'Қазпошта',courier:'курьер',pay:'Төлем: Kaspi',priceAsk:'Бағасы — WhatsApp-та',set:'Жиынтық',
@@ -58,7 +59,7 @@
   /* коллекция */
   const grid=$('#grid');
   if(grid) grid.innerHTML=P.map(p=>`<article class="pc" data-c="${p.cat}">
-      <a class="pc-img" href="${pLink(p.id)}">${p.set?`<span class="pc-tag">${T.set}</span>`:''}<img src="${IMG+p.img}" alt="${name(p)}" loading="lazy"></a>
+      <a class="pc-img" href="${pLink(p.id)}">${p.set?`<span class="pc-tag">${T.set}</span>`:''}<img ${pic(p.img,'(max-width:640px) 46vw, (max-width:1020px) 31vw, 290px')} alt="${name(p)}"></a>
       <div class="pc-b"><small>${p.brand}</small><h3><a href="${pLink(p.id)}">${name(p)}</a></h3><p>${p[L][1]}</p>
         <div class="pc-f">${p.price?`<b>${fmt(p.price)}</b>`:`<em>${T.priceAsk}</em>`}
           ${p.link?`<a class="add" href="${C.vitagum}" target="_blank" rel="noopener">${T.more}</a>`
@@ -124,7 +125,7 @@
       const whyK=ans.who==='kid'?(ans.age==='1'?'kid1':ans.goal==='kidsweet'?'kidsweet':ans.goal==='season'?'season':'kidd'):ans.goal;
       const ageList=ans.who==='kid'?all[2].kid:all[2].a, age=(ageList.find(x=>x[0]===ans.age)||['',''])[1];
       const text=`${T.hello.split('!')[0]}! ${T.passed}: ${T.who[ans.who]}, ${age}, ${city==='other'?T.other:city}.\n${T.rec}: ${ps.map(name).join(', ')}. ${T.askPD} ${code}`;
-      QZ.innerHTML=`<h3>${T.res}</h3><div class="qz-res">${ps.map(p=>`<a class="qr" href="${pLink(p.id)}" style="text-decoration:none"><img src="${IMG+p.img}" alt=""><b>${name(p)}</b><span>${p.price?fmt(p.price):T.priceAsk}</span></a>`).join('')}</div>
+      QZ.innerHTML=`<h3>${T.res}</h3><div class="qz-res">${ps.map(p=>`<a class="qr" href="${pLink(p.id)}" style="text-decoration:none"><img ${pic(p.img,'(max-width:640px) 44vw, 260px')} alt=""><b>${name(p)}</b><span>${p.price?fmt(p.price):T.priceAsk}</span></a>`).join('')}</div>
         <p class="qz-why"><b>${T.resWhy}</b> ${T.why[whyK]}</p>
         <div class="qz-cta"><a class="btn wa" href="${wa(text)}" target="_blank" rel="noopener">${T.resCta}</a></div>
         <p class="qz-why" style="margin-top:12px">${ps.some(p=>p.price&&!p.link)?T.inCart:''}</p><button type="button" class="qz-again" data-qr>${T.resAgain}</button>`;
